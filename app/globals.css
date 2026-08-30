@@ -27,8 +27,10 @@ body {
   letter-spacing: -0.01em;
 }
 
-a {
-  color: var(--color-accent);
+@layer base {
+  a {
+    color: var(--color-accent);
+  }
 }
 
 ::selection {
