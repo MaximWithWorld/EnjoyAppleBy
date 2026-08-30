@@ -1,20 +1,4 @@
-const IPHONE_IPAD_PRICES = [
-  { name: "Сброс пароля iPhone / iPad", price: "35 руб." },
-  { name: "Создание учетной записи Apple ID", price: "20 руб." },
-  { name: "Восстановление Apple ID", price: "40 руб." },
-  { name: "Восстановление iPhone / iPad", price: "35 руб." },
-  { name: "Перенос с iOS на iOS", price: "25 руб." },
-  { name: "Консультация по системе iOS / iPadOS", price: "30 руб." },
-];
-
-const MAC_PRICES = [
-  { name: "Переустановку системы MacOS", price: "45 руб." },
-  { name: "Установка приложения", price: "10 руб." },
-  { name: "Восстановление Apple ID", price: "40 руб." },
-  { name: "Создание учетной записи Apple ID", price: "20 руб." },
-  { name: "Установка Microsoft office", price: "40 руб." },
-  { name: "Консультация по системе macOS", price: "30 руб." },
-];
+import { IPHONE_IPAD_SERVICES, MAC_SERVICES, ServicePrice } from "@/lib/services";
 
 function PriceCard({
   title,
@@ -23,7 +7,7 @@ function PriceCard({
 }: {
   title: string;
   badge: string;
-  rows: { name: string; price: string }[];
+  rows: ServicePrice[];
 }) {
   return (
     <div className="rounded-[22px] bg-white p-6 pb-[30px] sm:p-9 sm:px-[34px] sm:pb-[30px]">
@@ -40,7 +24,7 @@ function PriceCard({
             }`}
           >
             <span>{row.name}</span>
-            <span className="font-semibold whitespace-nowrap">{row.price}</span>
+            <span className="font-semibold whitespace-nowrap">{row.price} руб.</span>
           </div>
         ))}
       </div>
@@ -62,8 +46,8 @@ export default function PriceSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <PriceCard title="iPhone / iPad" badge="iOS · iPadOS" rows={IPHONE_IPAD_PRICES} />
-          <PriceCard title="Mac" badge="macOS" rows={MAC_PRICES} />
+          <PriceCard title="iPhone / iPad" badge="iOS · iPadOS" rows={IPHONE_IPAD_SERVICES} />
+          <PriceCard title="Mac" badge="macOS" rows={MAC_SERVICES} />
         </div>
       </div>
     </section>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import "./globals.css";
+import { CITY, DISTRICT, PHONE_E164, SITE_NAME, SITE_URL, TELEGRAM_URL } from "@/lib/site";
+import { IPHONE_IPAD_SERVICES, MAC_SERVICES } from "@/lib/services";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -9,10 +11,42 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
+const TITLE = "Настройка техники Apple в Бобруйске — EnjoyApple.by";
+const DESCRIPTION =
+  "Настройка iPhone, iPad и Mac в Бобруйске: Apple ID, сброс пароля, восстановление и перенос данных, переустановка macOS, установка приложений. Удалённо или с выездом к вам.";
+
 export const metadata: Metadata = {
-  title: "Настройка техники Apple в Бобруйске — EnjoyApple.by",
-  description:
-    "Настройка iPhone, iPad и Mac в Бобруйске: Apple ID, сброс пароля, восстановление и перенос данных, переустановка macOS, установка приложений. Удалённо или с выездом к вам.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "настройка iPhone Бобруйск",
+    "настройка Apple ID Бобруйск",
+    "сброс пароля iPhone Бобруйск",
+    "переустановка macOS Бобруйск",
+    "ремонт Apple Бобруйск",
+    "мастер Apple Бобруйск",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "ru_RU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const jsonLd = {
@@ -20,13 +54,17 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "LocalBusiness",
-      name: "EnjoyApple.by",
-      image: "https://enjoyapple.by/og.png",
-      telephone: "+375257788703",
-      areaServed: {
-        "@type": "City",
-        name: "Бобруйск",
-      },
+      "@id": `${SITE_URL}/#business`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/opengraph-image`,
+      telephone: PHONE_E164,
+      priceRange: "10–45 BYN",
+      sameAs: [TELEGRAM_URL],
+      areaServed: [
+        { "@type": "City", name: CITY },
+        { "@type": "Place", name: DISTRICT },
+      ],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -41,24 +79,22 @@ const jsonLd = {
           closes: "20:00",
         },
       ],
-      url: "https://enjoyapple.by",
     },
     {
       "@type": "Service",
+      "@id": `${SITE_URL}/#service`,
       serviceType: "Настройка и ремонт техники Apple",
-      provider: {
-        "@type": "LocalBusiness",
-        name: "EnjoyApple.by",
-      },
-      areaServed: {
-        "@type": "City",
-        name: "Бобруйск",
-      },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "BYN",
-        lowPrice: "10",
-        highPrice: "45",
+      provider: { "@id": `${SITE_URL}/#business` },
+      areaServed: { "@type": "City", name: CITY },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Услуги и цены",
+        itemListElement: [...IPHONE_IPAD_SERVICES, ...MAC_SERVICES].map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.name },
+          price: s.price,
+          priceCurrency: "BYN",
+        })),
       },
     },
   ],
